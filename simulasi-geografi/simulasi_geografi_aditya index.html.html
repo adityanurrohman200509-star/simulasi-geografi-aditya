@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi PSAS Geografi Kelas XI (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-teal-950 text-white border-b border-teal-900 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">Simulasi PSAS Geografi Kelas XI</h1>
+        <p class="text-xs text-teal-200">Tahun Pelajaran 2026–2027 • 40 Soal (PG, PG Kompleks &amp; Betul–Salah)</p>
+      </div>
+      <div id="examTopBar" class="hidden items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-2 bg-teal-900/90 border border-teal-700 px-3 py-1.5 rounded-xl text-xs font-semibold text-teal-100">
+          <span>Terjawab:</span>
+          <span id="topAnsweredText" class="text-emerald-300 font-extrabold">0/40</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-teal-900 border border-emerald-500/40 text-emerald-100 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+          <span id="timerText" class="tabular-nums text-white">90:00</span>
+          <button id="pauseResumeBtn" onclick="togglePauseTimer()" class="ml-1 px-2 py-0.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-teal-950 text-xs font-bold transition">Jeda</button>
+          <button onclick="resetTimerClock()" class="px-2 py-0.5 rounded-lg bg-teal-800 hover:bg-teal-700 border border-teal-600 text-teal-100 text-xs font-semibold transition">Reset</button>
+        </div>
+        <button onclick="openFinishModal()" class="bg-rose-600 hover:bg-rose-500 active:scale-[0.99] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+          Selesai Ujian
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <section id="startScreen" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8 max-w-3xl mx-auto">
+      <div class="inline-block text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-full mb-3">
+        Latihan Ujian Mandiri
+      </div>
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Persiapan PSAS Geografi Kelas XI</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        Latihan mencakup dinamika atmosfer &amp; hidrosfer, posisi strategis Indonesia, sumber daya alam &amp; energi terbarukan, biosfer &amp; kehutanan, serta prinsip pembangunan berkelanjutan.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+          <p class="text-[11px] font-bold uppercase text-teal-700">Nomor 1–30</p>
+          <p class="text-base font-extrabold text-slate-900 mt-0.5">Pilihan Ganda</p>
+          <p class="text-xs text-slate-600 mt-1">5 opsi (A–E), 1 jawaban benar</p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+          <p class="text-[11px] font-bold uppercase text-amber-700">Nomor 31–35</p>
+          <p class="text-base font-extrabold text-slate-900 mt-0.5">PG Kompleks</p>
+          <p class="text-xs text-slate-600 mt-1">Pilih semua pernyataan yang benar</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+          <p class="text-[11px] font-bold uppercase text-sky-700">Nomor 36–40</p>
+          <p class="text-base font-extrabold text-slate-900 mt-0.5">Betul – Salah</p>
+          <p class="text-xs text-slate-600 mt-1">Tentukan kebenaran pernyataan</p>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label for="studentNameInput" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+          Nama Peserta (Opsional)
+        </label>
+        <input id="studentNameInput" type="text" placeholder="Masukkan nama kamu..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-xs sm:text-sm text-slate-700 space-y-1.5">
+        <p class="font-bold text-slate-900">Ketentuan Simulasi:</p>
+        <p>• Alokasi waktu: 90 menit (tersedia tombol Jeda dan Reset di bagian atas).</p>
+        <p>• Pada PG Kompleks (31–35), centang seluruh pernyataan yang tepat agar skor penuh.</p>
+        <p>• Pada Betul–Salah (36–40), pilih <strong>Betul</strong> atau <strong>Salah</strong> sesuai konsep geografi.</p>
+      </div>
+
+      <button id="startSimBtn" type="button" onclick="startSimulasi()" class="w-full sm:w-auto bg-teal-700 hover:bg-teal-600 active:scale-[0.99] text-white font-bold px-6 py-3 rounded-xl shadow-sm transition">
+        Mulai Simulasi Geografi Sekarang →
+      </button>
+    </section>
+
+    <section id="examScreen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="qNumberBadge" class="px-3 py-1 rounded-lg bg-teal-900 text-white text-xs font-extrabold">Soal 1 / 40</span>
+              <span id="qTypeBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Pilihan Ganda</span>
+            </div>
+            <span id="qTopicText" class="text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg">Topik</span>
+          </div>
+
+          <p id="qPromptText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></p>
+          <div id="qOptionsContainer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="prevQuestion()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 transition">
+              ← Sebelumnya
+            </button>
+            <button type="button" onclick="toggleDoubt()" id="doubtBtn" class="px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs sm:text-sm font-bold text-amber-800 transition">
+              Ragu-Ragu
+            </button>
+          </div>
+          <button type="button" onclick="nextQuestion()" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-xs sm:text-sm font-bold text-white transition">
+            Berikutnya →
+          </button>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 h-fit">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-slate-900">Navigasi Nomor Soal</h3>
+          <span id="navProgressText" class="text-xs font-bold text-teal-700">0/40 Terjawab</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <button type="button" onclick="setSectionFilter('ALL')" id="filter-ALL" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-800 text-white">Semua (40)</button>
+          <button type="button" onclick="setSectionFilter('PG')" id="filter-PG" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">PG (1–30)</button>
+          <button type="button" onclick="setSectionFilter('PGK')" id="filter-PGK" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Kompleks (31–35)</button>
+          <button type="button" onclick="setSectionFilter('BS')" id="filter-BS" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">B/S (36–40)</button>
+        </div>
+
+        <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto custom-scroll pr-1 mb-4"></div>
+
+        <div class="text-[11px] text-slate-500 flex flex-wrap gap-3 pt-3 border-t border-slate-100">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-teal-600 inline-block"></span> Terjawab</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Kosong</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="resultScreen" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Hasil Simulasi</p>
+            <h2 id="resultStudentTitle" class="text-2xl font-extrabold text-slate-900 mt-0.5">Rekap Nilai Geografi</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <p class="text-xs text-slate-500 font-semibold">Nilai Akhir</p>
+              <p id="finalScoreText" class="text-3xl font-extrabold text-teal-700">0</p>
+            </div>
+            <button type="button" onclick="restartSimulasi(false)" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs sm:text-sm font-bold transition">
+              Ulangi Simulasi
+            </button>
+          </div>
+        </div>
+
+        <div id="sectionBreakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6"></div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h3 class="text-lg font-extrabold text-slate-900">Pembahasan Soal</h3>
+          <div class="flex gap-2">
+            <button type="button" onclick="setReviewFilter('ALL')" id="rev-ALL" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white">Semua</button>
+            <button type="button" onclick="setReviewFilter('WRONG')" id="rev-WRONG" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Perlu Diperbaiki</button>
+          </div>
+        </div>
+        <div id="reviewContainer" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="finishModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Selesaikan Simulasi Sekarang?</h3>
+      <p id="modalSummaryText" class="text-sm text-slate-600 mt-2"></p>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button type="button" onclick="closeFinishModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50">
+          Kembali Mengerjakan
+        </button>
+        <button type="button" onclick="submitExam()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-xs sm:text-sm font-bold text-white">
+          Ya, Lihat Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { no: 1, type: "PG", topic: "Angin Muson di Indonesia", prompt: "Pola pergerakan angin muson barat di wilayah Indonesia yang umumnya berlangsung pada bulan Oktober–April ditandai dengan arah angin yang bertiup dari...", options: ["Benua Asia menuju Samudra Hindia dan Benua Australia", "Benua Australia menuju Benua Asia melewati Laut Banda", "Samudra Pasifik menuju Samudra Hindia tanpa membelok", "Samudra Hindia menuju daratan Asia Timur", "Wilayah timur Indonesia menuju barat Indonesia secara tetap"], correct: 0, explanation: "Angin muson barat bertiup dari Benua Asia (tekanan tinggi) menuju Benua Australia (tekanan rendah) dan membawa uap air sehingga memicu musim hujan di sebagian besar wilayah Indonesia." },
+      { no: 2, type: "PG", topic: "Posisi Strategis Pelayaran & Perdagangan", prompt: "Letak geografis Indonesia yang berada di antara dua benua dan dua samudra memberikan keuntungan strategis di bidang pelayaran dan perdagangan dunia karena...", options: ["Menjadi jalur persinggahan kapal internasional yang menghubungkan pasar Asia dan Eropa/Australia", "Membatasi masuknya kapal asing sehingga pelayaran domestik memonopoli samudra", "Menghilangkan seluruh pengaruh musim terhadap aktivitas pelayaran tradisional", "Menjadikan seluruh selat di Indonesia memiliki kedalaman seragam di atas 1.000 meter", "Menghapus kebutuhan pembangunan pelabuhan penghubung antarwilayah"], correct: 0, explanation: "Posisi silang Indonesia berada di persimpangan jalur pelayaran dan perdagangan global antara Asia, Australia, Samudra Hindia, dan Samudra Pasifik." },
+      { no: 3, type: "PG", topic: "Pembangunan Berkelanjutan & Konsumsi Air", prompt: "Penerapan prinsip pembangunan berkelanjutan dalam kegiatan konsumsi air rumah tangga dan industri di Indonesia tercermin pada tindakan...", options: ["Menggunakan air secara hemat, mencegah pencemaran limbah, dan menjaga daerah resapan air", "Menyedot air tanah dalam secara berlebihan tanpa batas kuota", "Membuang limbah cair industri langsung ke sungai saat debit air tinggi", "Menutup seluruh sumur resapan agar halaman rumah lebih luas", "Mengabaikan kualitas air selama jumlahnya masih tersedia"], correct: 0, explanation: "Pembangunan berkelanjutan menuntut pemanfaatan sumber daya masa kini tanpa mengorbankan ketersediaan dan kualitasnya bagi generasi mendatang." },
+      { no: 4, type: "PG", topic: "Akibat Letak Bujur Indonesia", prompt: "Letak astronomis Indonesia berdasarkan garis bujur (95° BT – 141° BT) berdampak langsung pada...", options: ["Pembagian tiga daerah waktu yaitu WIB, WITA, dan WIT", "Terjadinya empat musim yang berbeda secara tegas tiap triwulan", "Perbedaan panjang siang dan malam yang ekstrem hingga 24 jam", "Wilayah yang seluruhnya berada di zona iklim kutub", "Tidak adanya perbedaan waktu antarprovinsi di Indonesia"], correct: 0, explanation: "Rentang bujur sekitar 46° (setiap 15° setara 1 jam) membuat Indonesia terbagi menjadi tiga zona waktu: WIB (UTC+7), WITA (UTC+8), dan WIT (UTC+9)." },
+      { no: 5, type: "PG", topic: "Potensi Non-Fisik Indonesia", prompt: "Contoh potensi non-fisik yang dimiliki Indonesia dalam mendukung pembangunan wilayah adalah...", options: ["Jumlah penduduk usia produktif, kearifan lokal, dan budaya gotong royong", "Cadangan nikel, batubara, dan gas alam di bawah permukaan", "Luas garis pantai, terumbu karang, dan curah hujan tahunan", "Kesuburan tanah vulkanik dan kemiringan lereng pegunungan", "Ketersediaan air permukaan di danau dan waduk"], correct: 0, explanation: "Potensi non-fisik berkaitan dengan aspek sosial, budaya, demografi, dan kelembagaan masyarakat, sedangkan potensi fisik berkaitan dengan kondisi alam/lingkungan." },
+      { no: 6, type: "PG", topic: "Energi Berkelanjutan", prompt: "Jenis energi yang bersumber dari proses alam yang terus berlangsung dan tidak habis dalam rentang waktu manusia disebut...", options: ["Energi terbarukan", "Energi fosil tak terbarukan", "Energi nuklir fisi uranium alam", "Energi batubara antrasit", "Energi minyak bumi konvensional"], correct: 0, explanation: "Energi terbarukan berasal dari sumber daya alam yang pulih secara alami dalam waktu singkat, seperti tenaga surya, angin, air, dan panas bumi." },
+      { no: 7, type: "PG", topic: "Energi Surya di Nusa Tenggara", prompt: "Pengembangan pembangkit listrik tenaga surya (PLTS) sangat potensial di wilayah Nusa Tenggara karena...", options: ["Memiliki intensitas penyinaran matahari yang tinggi dan hari cerah lebih banyak", "Memiliki tutupan awan tebal sepanjang tahun", "Seluruh wilayahnya tertutup lapisan es abadi", "Kecepatan angin permukaannya selalu di atas 25 m/detik tiap jam", "Tidak memiliki potensi radiasi matahari langsung"], correct: 0, explanation: "Wilayah Nusa Tenggara cenderung memiliki curah hujan lebih rendah dan tingkat penyinaran matahari yang tinggi sehingga mendukung efisiensi panel surya." },
+      { no: 8, type: "PG", topic: "Jenis-Jenis Energi Terbarukan", prompt: "Kelompok sumber daya berikut yang seluruhnya termasuk energi terbarukan adalah...", options: ["Tenaga surya, panas bumi (geothermal), dan tenaga air (hidro)", "Minyak bumi, gas alam, dan batubara lignit", "Avtur, solar fosil, dan kokas batubara", "Minyak tanah, batu bara bituminus, dan gambut fosil", "LPG fosil, bensin, dan batu bara antrasit"], correct: 0, explanation: "Tenaga surya, panas bumi, dan tenaga air merupakan sumber energi terbarukan yang ramah emisi karbon operasional." },
+      { no: 9, type: "PG", topic: "Energi Geothermal di Indonesia", prompt: "Indonesia memiliki potensi energi panas bumi (geothermal) yang besar terutama karena...", options: ["Dilalui jalur tektonik Ring of Fire dan banyak gunung api aktif", "Seluruh pulau di Indonesia merupakan dataran rendah kapur", "Berada di luar zona pertemuan lempeng tektonik dunia", "Memiliki suhu permukaan laut yang membeku", "Tidak memiliki aktivitas magma di kerak bumi"], correct: 0, explanation: "Pertemuan lempeng Indo-Australia, Eurasia, dan Pasifik menghasilkan sistem vulkanik dan hidrotermal yang kaya akan panas bumi." },
+      { no: 10, type: "PG", topic: "Syarat Sungai untuk PLTA", prompt: "Kondisi sungai yang ideal untuk dikembangkan menjadi Pembangkit Listrik Tenaga Air (PLTA) antara lain memiliki...", options: ["Debit air yang stabil dan beda ketinggian (head) atau kemiringan aliran yang memadai", "Debit air yang kering total selama enam bulan penuh", "Aliran yang benar-benar datar tanpa beda tinggi sama sekali", "Kandungan lumpur dan sampah padat yang menyumbat turbin", "Lebar muara yang selalu banjir rob air asin"], correct: 0, explanation: "Energi potensial air bergantung pada volume/debit aliran serta tinggi jatuh air (head) agar turbin dapat berputar stabil." },
+      { no: 11, type: "PG", topic: "Potensi Garam Tinggi", prompt: "Wilayah pesisir di Indonesia yang dikenal sebagai salah satu sentra penghasil garam utama karena penguapan tinggi adalah...", options: ["Pulau Madura", "Puncak Jayawijaya", "Dataran Tinggi Dieng", "Danau Toba", "Hutan Pedalaman Kalimantan Tengah"], correct: 0, explanation: "Pesisir Madura memiliki musim kemarau yang cukup jelas dan penguapan tinggi sehingga cocok untuk tambak garam rakyat." },
+      { no: 12, type: "PG", topic: "Deskripsi Letak Geografis Indonesia", prompt: "Pernyataan yang paling tepat menggambarkan letak geografis Indonesia adalah...", options: ["Posisi suatu wilayah berdasarkan letak dan kenyataannya di permukaan bumi terhadap wilayah lain di sekitarnya", "Posisi suatu tempat berdasarkan garis lintang dan garis bujur pada peta", "Ketinggian suatu daerah diukur dari permukaan laut rata-rata", "Batas administratif antarprovinsi berdasarkan peraturan daerah", "Jarak tempuh perjalanan udara antarbenua"], correct: 0, explanation: "Letak geografis menunjukkan posisi nyata suatu daerah di permukaan bumi dikaitkan dengan bentang alam dan negara/wilayah di sekitarnya." },
+      { no: 13, type: "PG", topic: "Kegiatan di Raja Ampat", prompt: "Kegiatan yang paling sesuai dikembangkan di kawasan Raja Ampat, Papua Barat Daya dengan tetap menjaga kelestarian alam adalah...", options: ["Ekowisata bahari dan konservasi terumbu karang berkelanjutan", "Penambangan terbuka skala besar di gugusan pulau kecil", "Pembuangan limbah domestik langsung ke laguna karang", "Pengambilan karang hias secara massal untuk diperjualbelikan", "Reklamasi seluruh teluk menjadi kawasan industri berat"], correct: 0, explanation: "Raja Ampat memiliki keanekaragaman hayati laut yang sangat tinggi sehingga ekowisata berbasis konservasi paling selaras dengan keberlanjutan." },
+      { no: 14, type: "PG", topic: "Kerusakan Akibat Gelombang Laut", prompt: "Kerusakan kawasan pesisir akibat hantaman gelombang laut kuat dan arus pantai yang menggerus garis pantai ke arah darat disebut...", options: ["Abrasi pantai", "Sedimentasi sungai", "Pelapukan mekanik batuan pegunungan", "Erosi glasial gletser", "Karstifikasi gua kapur"], correct: 0, explanation: "Abrasi adalah pengikisan pantai oleh tenaga gelombang laut dan arus laut yang dapat merusak garis pantai serta bangunan di pesisir." },
+      { no: 15, type: "PG", topic: "Fungsi Ekologis Hutan Mangrove", prompt: "Fungsi ekologis penting hutan mangrove di wilayah pesisir antara lain...", options: ["Merendam energi gelombang, mencegah abrasi, dan menjadi habitat pemijahan biota laut", "Menghilangkan seluruh ekosistem air payau di muara", "Menghambat pertukaran nutrisi antara darat dan laut", "Menurunkan keanekaragaman hayati pesisir secara permanen", "Mempercepat intrusi air laut ke sumur warga"], correct: 0, explanation: "Akar tunjang/napas mangrove meredam gelombang, menjebak sedimen, melindungi pantai dari abrasi, dan menyediakan tempat asuhan ikan/udang." },
+      { no: 16, type: "PG", topic: "Bahan Tambang Galian Organik", prompt: "Contoh bahan tambang yang terbentuk dari sisa-sisa organisme (bahan organik) yang tertimbun dan mengalami proses geologis dalam waktu lama adalah...", options: ["Minyak bumi dan batubara", "Pasir kuarsa dan batu granit", "Belerang dan marmer", "Batu apung dan kaolin", "Kerikil kali dan pasir uruk"], correct: 0, explanation: "Minyak bumi, gas alam, dan batubara berasal dari akumulasi sisa organisme/tumbuhan purba yang terdekomposisi di bawah tekanan dan suhu tertentu." },
+      { no: 17, type: "PG", topic: "Dampak Negatif Reklamasi Pantai", prompt: "Salah satu dampak negatif yang dapat timbul akibat kegiatan reklamasi pantai yang tidak terkelola dengan baik adalah...", options: ["Perubahan pola arus laut, kerusakan habitat pesisir, dan potensi genangan/rob di area sekitarnya", "Bertambahnya luas hutan bakau alami secara otomatis", "Hilangnya seluruh kebutuhan kajian AMDAL", "Menurunnya risiko sedimentasi di muara sungai", "Meningkatnya populasi ikan karang di lokasi timbunan"], correct: 0, explanation: "Penimbunan area pesisir mengubah hidrodinamika pantai, merusak habitat bentik/mangrove, dan dapat memengaruhi drainase serta limpasan air." },
+      { no: 18, type: "PG", topic: "Syarat Terjadinya Degradasi Lingkungan", prompt: "Degradasi (kerusakan) lingkungan terjadi ketika...", options: ["Tekanan atau pemanfaatan lingkungan melampaui daya dukung dan daya tampung lingkungannya", "Pemanfaatan sumber daya selalu berada jauh di bawah kapasitas pemulihan alam", "Keanekaragaman hayati terus meningkat tanpa pencemaran", "Kualitas udara, air, dan tanah selalu berada pada baku mutu terbaik", "Tidak ada aktivitas manusia maupun perubahan alam"], correct: 0, explanation: "Degradasi lingkungan muncul saat laju eksploitasi atau pencemaran melebihi kemampuan lingkungan untuk pulih dan menampung beban." },
+      { no: 19, type: "PG", topic: "Keunggulan Energi Terbarukan", prompt: "Keunggulan utama energi terbarukan dibandingkan bahan bakar fosil adalah...", options: ["Ketersediaannya berkelanjutan secara alami dan emisi gas rumah kaca yang jauh lebih rendah saat beroperasi", "Cadangannya pasti habis dalam hitungan bulan", "Menghasilkan asap pekat beracun lebih banyak daripada batubara", "Hanya bisa dipakai satu kali lalu terbuang", "Selalu merusak lapisan ozon setiap detik"], correct: 0, explanation: "Energi terbarukan tidak cepat habis dan membantu menekan emisi karbon dalam transisi menuju sistem energi yang lebih bersih." },
+      { no: 20, type: "PG", topic: "Pemanfaatan Sel Surya di NTT", prompt: "Pemanfaatan sel surya (PLTS) di Nusa Tenggara Timur sangat membantu terutama untuk...", options: ["Memenuhi kebutuhan listrik di wilayah kepulauan atau daerah yang belum terjangkau jaringan listrik utama", "Menggantikan seluruh curah hujan agar tidak terjadi banjir", "Menghilangkan kebutuhan perawatan perangkat elektronik", "Mendinginkan suhu inti bumi", "Menghentikan pergerakan lempeng tektonik"], correct: 0, explanation: "Sistem panel surya modular cocok diterapkan di daerah terpencil atau kepulauan di NTT untuk memperluas akses listrik bersih." },
+      { no: 21, type: "PG", topic: "Tantangan Energi Angin di Indonesia", prompt: "Tantangan terbesar dalam pengembangan energi angin skala besar sebagai sumber listrik utama di Indonesia adalah...", options: ["Kecepatan angin di sebagian besar wilayah relatif rendah dan berfluktuasi (intermiten)", "Angin di Indonesia bertiup terlalu kencang dan merusak turbin setiap jam", "Tidak ada teknologi turbin angin di dunia", "Angin hanya bertiup di bawah permukaan laut", "Pemasangan turbin angin selalu gratis dan tanpa biaya perawatan"], correct: 0, explanation: "Banyak wilayah di Indonesia memiliki kecepatan angin rata-rata sedang dan bersifat fluktuatif sehingga memerlukan lokasi terpilih dan sistem penyimpanan/pendukung." },
+      { no: 22, type: "PG", topic: "Tujuan Utama Reboisasi", prompt: "Tujuan utama kegiatan reboisasi (penghijauan kembali kawasan hutan yang gundul) adalah...", options: ["Memulihkan tutupan vegetasi, fungsi hidrologis (tata air), mencegah erosi/longsor, dan menjaga keanekaragaman hayati", "Mengubah seluruh kawasan hutan lindung menjadi lahan beton", "Mempercepat penggundulan hutan produksi", "Menghilangkan habitat satwa liar secara sengaja", "Meningkatkan laju erosi tanah di lereng curam"], correct: 0, explanation: "Reboisasi mengembalikan fungsi ekologis dan hidrologis hutan agar tanah lebih stabil dan air hujan terserap dengan baik." },
+      { no: 23, type: "PG", topic: "Permasalahan Kehutanan di Indonesia", prompt: "Contoh permasalahan kehutanan yang sering terjadi di Indonesia antara lain...", options: ["Deforestasi, kebakaran hutan dan lahan, serta pembalakan liar (illegal logging)", "Penanaman bibit pohon di lahan kritis sesuai aturan", "Perlindungan satwa endemik di taman nasional", "Patroli pencegahan kebakaran hutan berbasis masyarakat", "Sertifikasi pengelolaan hutan lestari"], correct: 0, explanation: "Deforestasi, kebakaran hutan/lahan, dan illegal logging merupakan tantangan utama yang mengurangi luas dan kualitas tutupan hutan." },
+      { no: 24, type: "PG", topic: "Faktor Utama Penentu Bioma", prompt: "Faktor iklim utama yang sangat menentukan persebaran dan jenis flora serta fauna pada suatu bioma adalah...", options: ["Suhu udara dan curah hujan", "Warna cat rumah penduduk sekitar", "Nomor kode pos wilayah administratif", "Jenis kendaraan yang melintas di jalan raya", "Jumlah jaringan telepon seluler"], correct: 0, explanation: "Kombinasi suhu dan curah hujan sangat memengaruhi ketersediaan air, jenis vegetasi dominan, serta adaptasi fauna di tiap bioma." },
+      { no: 25, type: "PG", topic: "Batas-Batas Wilayah Indonesia", prompt: "Batas wilayah darat Indonesia yang berbatasan langsung dengan negara lain di Pulau Kalimantan adalah...", options: ["Malaysia dan Brunei Darussalam", "Timor Leste dan Papua Nugini", "Filipina dan Palau", "Singapura dan Australia", "India dan Thailand"], correct: 0, explanation: "Di Pulau Kalimantan, wilayah Indonesia berbatasan darat dengan Malaysia (Serawak dan Sabah) serta berdekatan/berbatasan dengan Brunei Darussalam." },
+      { no: 26, type: "PG", topic: "Poros Maritim Dunia", prompt: "Program pembangunan Indonesia sebagai Poros Maritim Dunia menekankan pada...", options: ["Penguatan budaya maritim, pengelolaan sumber daya laut berkelanjutan, infrastruktur/konektivitas laut, dan pertahanan maritim", "Pengabaian wilayah laut dan pulau-pulau kecil terluar", "Penutupan seluruh pelabuhan perdagangan nasional", "Penghapusan sektor perikanan dan kelautan", "Pemindahan seluruh batas laut ke daratan"], correct: 0, explanation: "Poros Maritim Dunia mengarahkan pembangunan berbasis potensi kelautan, konektivitas antarpulau, dan kedaulatan wilayah laut Indonesia." },
+      { no: 27, type: "PG", topic: "Produksi Pertanian di Pulau Jawa", prompt: "Faktor pendukung utama tingginya produktivitas pertanian pangan (seperti padi) di Pulau Jawa adalah...", options: ["Tanah vulkanik yang subur, sistem irigasi yang relatif berkembang, dan ketersediaan tenaga kerja", "Seluruh wilayah Pulau Jawa berupa gurun pasir kering", "Tidak adanya aliran sungai irigasi sama sekali", "Suhu udara yang selalu membeku sepanjang tahun", "Lahan pertanian yang seluruhnya tertutup salju"], correct: 0, explanation: "Kesuburan tanah akibat aktivitas vulkanisme serta jaringan irigasi yang luas mendukung produktivitas pertanian di Pulau Jawa." },
+      { no: 28, type: "PG", topic: "Fungsi Hutan", prompt: "Selain fungsi ekologis dan hidrologis, hutan juga memiliki fungsi ekonomis, yaitu...", options: ["Menyediakan hasil hutan kayu dan bukan kayu (seperti rotan, getah, madu) serta ekowisata secara lestari", "Menyebabkan banjir bandang di daerah hilir", "Merusak kesuburan lapisan humus tanah", "Menghilangkan sumber mata air pegunungan", "Menurunkan kualitas udara di sekitarnya"], correct: 0, explanation: "Pemanfaatan hasil hutan kayu dan hasil hutan bukan kayu (HHBK) secara lestari memberi nilai ekonomi bagi masyarakat dan negara." },
+      { no: 29, type: "PG", topic: "Ciri-Ciri Hutan Hujan Tropis", prompt: "Ciri khas bioma hutan hujan tropis (tropical rainforest) adalah...", options: ["Curah hujan tinggi sepanjang tahun, suhu hangat stabil, dan kanopi pepohonan lebat bertingkat", "Didominasi semak berduri dan rumput kering dengan hujan sangat sedikit", "Hanya terdiri atas lumut kerak di atas tanah beku permanen", "Menggugurkan seluruh daun secara serentak saat musim dingin bersalju", "Sangat jarang ditemukan pohon tinggi karena curah hujan kurang dari 100 mm/tahun"], correct: 0, explanation: "Hutan hujan tropis tumbuh di wilayah tropis basah dengan curah hujan melimpah sepanjang tahun, kelembapan tinggi, dan tajuk berlapis." },
+      { no: 30, type: "PG", topic: "Pemanfaatan Energi Terbarukan Masyarakat", prompt: "Contoh pemanfaatan energi terbarukan yang banyak diterapkan di tingkat masyarakat perdesaan di Indonesia adalah...", options: ["Pembangkit listrik mikrohidro (PLTMH) skala desa dan biogas dari kotoran ternak", "Pembangkit listrik tenaga nuklir komersial di tiap desa", "Pengeboran sumur minyak lepas pantai secara perorangan", "Pembakaran batu bara mentah tanpa cerobong", "Pemanfaatan energi pasang surut Samudra Atlantik"], correct: 0, explanation: "Mikrohidro memanfaatkan aliran sungai kecil/irigasi dan biogas mengolah limbah organik ternak menjadi gas memasak atau listrik." },
+
+      { no: 31, type: "PGK", topic: "Negara dengan Hutan Hujan Tropis", prompt: "Pilih semua wilayah/negara yang memiliki kawasan hutan hujan tropis (tropical rainforest):", options: ["Indonesia", "Brasil", "Lembah Kongo (Republik Demokratik Kongo)", "Antartika"], correct: [0, 1, 2], explanation: "Kawasan hutan hujan tropis utama dunia berada di wilayah ekuator seperti Asia Tenggara (termasuk Indonesia), Amerika Selatan (Brasil/Amazon), dan Afrika Tengah (Lembah Kongo)." },
+      { no: 32, type: "PGK", topic: "Sumber Daya Alam Dapat Diperbarui", prompt: "Pilih semua pernyataan yang termasuk sumber daya alam yang dapat diperbarui (renewable resources):", options: ["Energi surya dan angin", "Air dan hutan yang dikelola lestari", "Minyak bumi dan gas alam", "Batubara antrasit"], correct: [0, 1], explanation: "Surya, angin, air, dan hutan (bila dikelola lestari) dapat pulih/berkelanjutan, sedangkan minyak bumi, gas alam, dan batubara adalah sumber daya fosil tak terbarukan." },
+      { no: 33, type: "PGK", topic: "Komoditas Perkebunan", prompt: "Pilih semua tanaman yang tergolong komoditas perkebunan:", options: ["Kelapa sawit", "Kopi dan kakao", "Karet", "Padi sawah irigasi"], correct: [0, 1, 2], explanation: "Kelapa sawit, kopi, kakao, dan karet merupakan komoditas perkebunan, sedangkan padi umumnya diklasifikasikan sebagai tanaman pangan." },
+      { no: 34, type: "PGK", topic: "Solusi Permasalahan Kehutanan", prompt: "Pilih semua upaya yang merupakan solusi tepat untuk mengatasi permasalahan kehutanan di Indonesia:", options: ["Penegakan hukum terhadap pembalakan liar dan pembakaran hutan", "Reboisasi lahan kritis dan pemberdayaan masyarakat sekitar hutan", "Pembukaan hutan lindung secara sembarangan untuk alih fungsi lahan", "Membiarkan api kebakaran hutan meluas tanpa pemadaman"], correct: [0, 1], explanation: "Penegakan hukum, reboisasi, dan perhutanan sosial/pemberdayaan masyarakat membantu menekan deforestasi dan memulihkan fungsi hutan." },
+      { no: 35, type: "PGK", topic: "Manfaat Sumber Daya Air", prompt: "Pilih semua manfaat sumber daya air bagi kehidupan dan pembangunan:", options: ["Kebutuhan domestik (minum, sanitasi) dan irigasi pertanian", "Pembangkit tenaga listrik (PLTA/PLTMH) dan jalur transportasi air tertentu", "Menyebabkan pencemaran limbah beracun secara sengaja", "Menghancurkan daerah tangkapan air"], correct: [0, 1], explanation: "Air sangat vital untuk konsumsi sehari-hari, pertanian, industri, pembangkit listrik, serta transportasi pada sungai/danau/laut." },
+
+      { no: 36, type: "BS", topic: "Persebaran Savana / Sabana", prompt: "Bioma sabana (padang rumput tropis dengan pohon-pohon yang tersebar jarang) di Indonesia banyak dijumpai di wilayah beriklim relatif lebih kering seperti Nusa Tenggara.", options: ["Betul", "Salah"], correct: 0, explanation: "Betul. Sabana berkembang di daerah tropis dengan musim kemarau yang cukup panjang dan curah hujan sedang/rendah, seperti di Nusa Tenggara." },
+      { no: 37, type: "BS", topic: "Pengertian Biosfer", prompt: "Biosfer hanya mencakup lapisan atmosfer bagian atas saja dan tidak melibatkan litosfer maupun hidrosfer.", options: ["Betul", "Salah"], correct: 1, explanation: "Salah. Biosfer adalah bagian bumi tempat makhluk hidup berada yang mencakup interaksi pada lapisan litosfer (daratan/tanah), hidrosfer (perairan), dan atmosfer (udara)." },
+      { no: 38, type: "BS", topic: "Pengaruh Tanah terhadap Flora dan Fauna", prompt: "Kondisi tanah (seperti kesuburan, kandungan hara, pH, drainase, dan kedalaman tanah) memengaruhi jenis tumbuhan yang tumbuh dan pada gilirannya memengaruhi jenis hewan yang hidup di suatu wilayah.", options: ["Betul", "Salah"], correct: 0, explanation: "Betul. Faktor edafik (tanah) menentukan ketersediaan air dan unsur hara bagi vegetasi, yang menjadi dasar rantai makanan bagi fauna." },
+      { no: 39, type: "BS", topic: "Tebang Pilih dan Reboisasi", prompt: "Penerapan sistem tebang pilih tanam jalur/reboisasi bertujuan menjaga kelestarian tegakan hutan agar hasil kayu dapat dimanfaatkan tanpa merusak ekosistem hutan secara total.", options: ["Betul", "Salah"], correct: 0, explanation: "Betul. Tebang pilih dan penanaman kembali dirancang agar pemanfaatan hasil hutan tetap memperhatikan regenerasi pohon dan kelestarian lingkungan." },
+      { no: 40, type: "BS", topic: "Bahan Peledak dan Pukat Harimau (Trawl)", prompt: "Penangkapan ikan menggunakan bahan peledak dan pukat harimau (trawl) berdampak merusak terumbu karang, membunuh ikan kecil yang belum sempat berkembang biak, serta mengganggu keseimbangan ekosistem laut.", options: ["Betul", "Salah"], correct: 0, explanation: "Betul. Bahan peledak menghancurkan struktur terumbu karang dan pukat harimau menyapu dasar laut sehingga merusak habitat serta stok ikan." }
+    ];
+
+    const TOTAL_SECONDS = 90 * 60;
+    let currentIdx = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+    let doubts = Array(QUESTIONS.length).fill(false);
+    let sectionFilter = "ALL";
+    let reviewFilter = "ALL";
+    let remainingSeconds = TOTAL_SECONDS;
+    let isPaused = false;
+    let timerInterval = null;
+    let studentName = "";
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("timerText");
+      if (el) el.textContent = formatTime(remainingSeconds);
+    }
+
+    function startTimerInterval() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPaused) {
+          remainingSeconds--;
+          updateTimerUI();
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            updateTimerUI();
+            clearInterval(timerInterval);
+            submitExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function togglePauseTimer() {
+      isPaused = !isPaused;
+      const btn = document.getElementById("pauseResumeBtn");
+      if (btn) btn.textContent = isPaused ? "Lanjut" : "Jeda";
+    }
+
+    function resetTimerClock() {
+      remainingSeconds = TOTAL_SECONDS;
+      isPaused = false;
+      const btn = document.getElementById("pauseResumeBtn");
+      if (btn) btn.textContent = "Jeda";
+      updateTimerUI();
+    }
+
+    function isAnswered(idx) {
+      const ans = answers[idx];
+      if (ans === null || ans === undefined) return false;
+      if (Array.isArray(ans)) return ans.length > 0;
+      return true;
+    }
+
+    function countAnswered() {
+      let c = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (isAnswered(i)) c++;
+      }
+      return c;
+    }
+
+    function updateCounters() {
+      const ansCount = countAnswered();
+      const topEl = document.getElementById("topAnsweredText");
+      const navEl = document.getElementById("navProgressText");
+      if (topEl) topEl.textContent = `${ansCount}/${QUESTIONS.length}`;
+      if (navEl) navEl.textContent = `${ansCount}/${QUESTIONS.length} Terjawab`;
+    }
+
+    function startSimulasi() {
+      const input = document.getElementById("studentNameInput");
+      studentName = input && input.value.trim() ? input.value.trim() : "Peserta";
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      document.getElementById("examTopBar").classList.remove("hidden");
+      document.getElementById("examTopBar").classList.add("flex");
+      currentIdx = 0;
+      renderQuestion();
+      renderNavGrid();
+      updateCounters();
+      updateTimerUI();
+      startTimerInterval();
+    }
+
+    function getTypeLabel(type) {
+      if (type === "PG") return "Pilihan Ganda";
+      if (type === "PGK") return "PG Kompleks";
+      return "Betul – Salah";
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("qNumberBadge").textContent = `Soal ${q.no} / ${QUESTIONS.length}`;
+      document.getElementById("qTypeBadge").textContent = getTypeLabel(q.type);
+      document.getElementById("qTopicText").textContent = q.topic;
+      document.getElementById("qPromptText").textContent = q.prompt;
+
+      const doubtBtn = document.getElementById("doubtBtn");
+      if (doubts[currentIdx]) {
+        doubtBtn.className = "px-4 py-2 rounded-xl border border-amber-500 bg-amber-400 text-xs sm:text-sm font-extrabold text-slate-950 transition";
+        doubtBtn.textContent = "Ditandai Ragu-Ragu";
+      } else {
+        doubtBtn.className = "px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs sm:text-sm font-bold text-amber-800 transition";
+        doubtBtn.textContent = "Ragu-Ragu";
+      }
+
+      const container = document.getElementById("qOptionsContainer");
+      container.innerHTML = "";
+
+      if (q.type === "PG" || q.type === "BS") {
+        const letters = ["A", "B", "C", "D", "E"];
+        q.options.forEach((optText, optIdx) => {
+          const selected = answers[currentIdx] === optIdx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `w-full text-left p-3.5 rounded-xl border text-sm flex items-start gap-3 transition ${
+            selected
+              ? "border-teal-700 bg-teal-50 text-teal-950 font-bold ring-2 ring-teal-500/20"
+              : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-medium"
+          }`;
+          const badge = q.type === "PG" ? letters[optIdx] : (optIdx + 1);
+          btn.innerHTML = `<span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+            selected ? "bg-teal-700 text-white" : "bg-slate-100 text-slate-700"
+          }">${badge}</span><span>${optText}</span>`;
+          btn.onclick = () => {
+            answers[currentIdx] = optIdx;
+            renderQuestion();
+            renderNavGrid();
+            updateCounters();
+          };
+          container.appendChild(btn);
+        });
+      } else {
+        if (!Array.isArray(answers[currentIdx])) {
+          answers[currentIdx] = [];
+        }
+        const currentArr = answers[currentIdx];
+        q.options.forEach((optText, optIdx) => {
+          const checked = currentArr.includes(optIdx);
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = `w-full text-left p-3.5 rounded-xl border text-sm flex items-center gap-3 transition ${
+            checked
+              ? "border-amber-600 bg-amber-50/90 text-slate-900 font-bold ring-2 ring-amber-500/20"
+              : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-medium"
+          }`;
+          row.innerHTML = `<span class="w-5 h-5 rounded flex items-center justify-center text-xs font-extrabold border shrink-0 ${
+            checked ? "bg-amber-600 border-amber-600 text-white" : "border-slate-400 bg-white text-transparent"
+          }">✓</span><span>${optText}</span>`;
+          row.onclick = () => {
+            let nextArr = Array.isArray(answers[currentIdx]) ? [...answers[currentIdx]] : [];
+            if (nextArr.includes(optIdx)) {
+              nextArr = nextArr.filter(x => x !== optIdx);
+            } else {
+              nextArr.push(optIdx);
+              nextArr.sort((a, b) => a - b);
+            }
+            answers[currentIdx] = nextArr;
+            renderQuestion();
+            renderNavGrid();
+            updateCounters();
+          };
+          container.appendChild(row);
+        });
+      }
+    }
+
+    function setSectionFilter(sec) {
+      sectionFilter = sec;
+      ["ALL", "PG", "PGK", "BS"].forEach(k => {
+        const el = document.getElementById("filter-" + k);
+        if (!el) return;
+        el.className = k === sec
+          ? "px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-800 text-white"
+          : "px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700";
+      });
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("questionGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        if (sectionFilter !== "ALL" && q.type !== sectionFilter) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = idx === currentIdx;
+        const ans = isAnswered(idx);
+        const ragu = doubts[idx];
+
+        let style = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        if (ragu) style = "bg-amber-400 text-slate-950 border-amber-500 font-extrabold";
+        else if (ans) style = "bg-teal-600 text-white border-teal-700 font-bold";
+        if (active) style += " ring-2 ring-slate-900 ring-offset-1";
+
+        btn.className = `h-9 rounded-lg border text-xs transition ${style}`;
+        btn.textContent = q.no;
+        btn.onclick = () => {
+          currentIdx = idx;
+          renderQuestion();
+          renderNavGrid();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+        renderNavGrid();
+      } else {
+        openFinishModal();
+      }
+    }
+
+    function toggleDoubt() {
+      doubts[currentIdx] = !doubts[currentIdx];
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function openFinishModal() {
+      const ansCount = countAnswered();
+      const raguCount = doubts.filter(Boolean).length;
+      document.getElementById("modalSummaryText").textContent =
+        `Kamu telah menjawab ${ansCount} dari ${QUESTIONS.length} soal (${raguCount} soal ditandai ragu-ragu).`;
+      document.getElementById("finishModal").classList.remove("hidden");
+    }
+
+    function closeFinishModal() {
+      document.getElementById("finishModal").classList.add("hidden");
+    }
+
+    function isQuestionCorrect(idx) {
+      const q = QUESTIONS[idx];
+      const ans = answers[idx];
+      if (q.type === "PG" || q.type === "BS") {
+        return ans === q.correct;
+      }
+      if (!Array.isArray(ans)) return false;
+      const expected = [...q.correct].sort((a, b) => a - b);
+      const actual = [...ans].sort((a, b) => a - b);
+      if (expected.length !== actual.length) return false;
+      return expected.every((val, i) => val === actual[i]);
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      closeFinishModal();
+
+      let pgCorrect = 0, pgTotal = 0;
+      let pgkCorrect = 0, pgkTotal = 0;
+      let bsCorrect = 0, bsTotal = 0;
+      let totalCorrect = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const ok = isQuestionCorrect(idx);
+        if (ok) totalCorrect++;
+        if (q.type === "PG") {
+          pgTotal++;
+          if (ok) pgCorrect++;
+        } else if (q.type === "PGK") {
+          pgkTotal++;
+          if (ok) pgkCorrect++;
+        } else {
+          bsTotal++;
+          if (ok) bsCorrect++;
+        }
+      });
+
+      const score = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("examTopBar").classList.add("hidden");
+      document.getElementById("examTopBar").classList.remove("flex");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      document.getElementById("resultStudentTitle").textContent = `Rekap Nilai — ${studentName}`;
+      document.getElementById("finalScoreText").textContent = `${score}`;
+
+      document.getElementById("sectionBreakdown").innerHTML = `
+        <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
+          <p class="text-xs font-bold text-teal-800">Pilihan Ganda (1–30)</p>
+          <p class="text-xl font-extrabold text-slate-900 mt-1">${pgCorrect} / ${pgTotal} Benar</p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="text-xs font-bold text-amber-800">PG Kompleks (31–35)</p>
+          <p class="text-xl font-extrabold text-slate-900 mt-1">${pgkCorrect} / ${pgkTotal} Benar</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+          <p class="text-xs font-bold text-sky-800">Betul – Salah (36–40)</p>
+          <p class="text-xl font-extrabold text-slate-900 mt-1">${bsCorrect} / ${bsTotal} Benar</p>
+        </div>
+      `;
+
+      setReviewFilter("ALL");
+    }
+
+    function formatAnswerDisplay(q, ans) {
+      if (ans === null || ans === undefined || (Array.isArray(ans) && ans.length === 0)) {
+        return "Tidak dijawab";
+      }
+      const letters = ["A", "B", "C", "D", "E"];
+      if (q.type === "PG") {
+        return `${letters[ans]}. ${q.options[ans]}`;
+      }
+      if (q.type === "BS") {
+        return q.options[ans];
+      }
+      return ans.map(i => q.options[i]).join("; ");
+    }
+
+    function formatKeyDisplay(q) {
+      const letters = ["A", "B", "C", "D", "E"];
+      if (q.type === "PG") {
+        return `${letters[q.correct]}. ${q.options[q.correct]}`;
+      }
+      if (q.type === "BS") {
+        return q.options[q.correct];
+      }
+      return q.correct.map(i => q.options[i]).join("; ");
+    }
+
+    function setReviewFilter(mode) {
+      reviewFilter = mode;
+      document.getElementById("rev-ALL").className = mode === "ALL"
+        ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white"
+        : "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700";
+      document.getElementById("rev-WRONG").className = mode === "WRONG"
+        ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-700 text-white"
+        : "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700";
+
+      const box = document.getElementById("reviewContainer");
+      box.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const ok = isQuestionCorrect(idx);
+        if (mode === "WRONG" && ok) return;
+
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-xl border ${ok ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-slate-800">Soal ${q.no} • ${getTypeLabel(q.type)} • ${q.topic}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${ok ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+              ${ok ? "Benar" : "Kurang Tepat"}
+            </span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mb-2">${q.prompt}</p>
+          <p class="text-xs text-slate-700"><strong>Jawabanmu:</strong> ${formatAnswerDisplay(q, answers[idx])}</p>
+          <p class="text-xs text-emerald-900 mt-1"><strong>Kunci:</strong> ${formatKeyDisplay(q)}</p>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed"><strong>Pembahasan:</strong> ${q.explanation}</p>
+        `;
+        box.appendChild(card);
+      });
+
+      if (box.innerHTML === "") {
+        box.innerHTML = `<p class="text-sm text-emerald-700 font-semibold">Mantap! Semua soal pada simulasi ini sudah terjawab dengan tepat.</p>`;
+      }
+    }
+
+    function restartSimulasi(shuffle) {
+      answers = Array(QUESTIONS.length).fill(null);
+      doubts = Array(QUESTIONS.length).fill(false);
+      currentIdx = 0;
+      resetTimerClock();
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
